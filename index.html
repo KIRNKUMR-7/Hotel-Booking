@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salem Hotels - Premium Hotel Booking in Tamil Nadu</title>
+    <meta name="description"
+        content="Book the best hotels in Salem, Tamil Nadu. Luxury accommodations, business hotels, and heritage properties with modern amenities and exceptional service.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">🏨</span>
+                <span class="logo-text">Salem<span class="logo-accent">Hotels</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#hotels" class="nav-link">Hotels</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#testimonials" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Parallax -->
+    <section class="hero" id="home">
+        <div class="hero-parallax-bg"
+            style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=80')">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="particles" id="particles"></div>
+
+        <div class="container hero-content">
+            <div class="hero-text-wrapper">
+                <h1 class="hero-title animate-text">
+                    <span class="line">Discover Salem's</span>
+                    <span class="line">Finest Hotels</span>
+                </h1>
+                <p class="hero-subtitle animate-text-delay">Experience luxury and comfort in the heart of Tamil Nadu</p>
+            </div>
+
+            <!-- Enhanced Search Box -->
+            <div class="search-box animate-search">
+                <div class="search-field">
+                    <label>📅 Check-in</label>
+                    <input type="date" id="checkinDate" class="date-input">
+                </div>
+                <div class="search-field">
+                    <label>📅 Check-out</label>
+                    <input type="date" id="checkoutDate" class="date-input">
+                </div>
+                <div class="search-field">
+                    <label>👥 Guests</label>
+                    <select class="select-input">
+                        <option>1 Guest</option>
+                        <option>2 Guests</option>
+                        <option>3 Guests</option>
+                        <option>4+ Guests</option>
+                    </select>
+                </div>
+                <button class="search-btn">
+                    <span>Search Hotels</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏨</div>
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Premium Hotels</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-number" data-target="4.8">0</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">😊</div>
+                    <div class="stat-number" data-target="10000">0</div>
+                    <div class="stat-label">Happy Guests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-number" data-target="1 0">0</div>
+                    <div class="stat-label">Countries Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Hotels Section -->
+    <section class="hotels-section" id="hotels">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Hotels in Salem</h2>
+                <p class="section-subtitle">Handpicked accommodations for your perfect stay</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Hotels</button>
+                <button class="filter-btn" data-filter="luxury">Luxury</button>
+                <button class="filter-btn" data-filter="business">Business</button>
+                <button class="filter-btn" data-filter="heritage">Heritage</button>
+            </div>
+
+            <div class="hotels-grid">
+                <!-- Hotel 1: Grand Salem Palace -->
+                <div class="hotel-card" data-category="luxury" data-hotel-id="1">
+                    <div class="hotel-image-container">
+                        <div class="swiper hotel-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80"
+                                        alt="Grand Salem Palace Exterior" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80"
+                                        alt="Luxury Lobby" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80"
+                                        alt="Pool Area" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                        <div class="hotel-badge">Premium</div>
+                        <div class="hotel-rating">
+                            <span>⭐ 4.8</span>
+                        </div>
+                        <button class="quick-view-btn" onclick="openQuickView(1)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M10 4C5 4 1.73 7.11 1 10c.73 2.89 4 6 9 6s8.27-3.11 9-6c-.73-2.89-4-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Grand Salem Palace</h3>
+                        <p class="hotel-location">📍 Cherry Road, Salem</p>
+                        <p class="hotel-description">Luxury 5-star hotel with world-class amenities, spa, and fine
+                            dining restaurants.</p>
+                        <div class="hotel-amenities">
+                            <span class="amenity">🏊 Pool</span>
+                            <span class="amenity">🍽️ Restaurant</span>
+                            <span class="amenity">💆 Spa</span>
+                            <span class="amenity">🚗 Parking</span>
+                        </div>
+                        <div class="hotel-footer">
+                            <div class="hotel-price">
+                                <span class="price-label">Starting from</span>
+                                <span class="price">₹4,999<span class="price-unit">/night</span></span>
+                            </div>
+                            <button class="book-btn" onclick="openBookingModal(1)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel 2: Salem Heritage Manor -->
+                <div class="hotel-card" data-category="heritage" data-hotel-id="2">
+                    <div class="hotel-image-container">
+                        <div class="swiper hotel-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80"
+                                        alt="Heritage Manor" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&q=80"
+                                        alt="Heritage Interior" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1596436889106-be35e843f974?w=800&q=80"
+                                        alt="Garden View" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                        <div class="hotel-badge heritage-badge">Heritage</div>
+                        <div class="hotel-rating">
+                            <span>⭐ 4.6</span>
+                        </div>
+                        <button class="quick-view-btn" onclick="openQuickView(2)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M10 4C5 4 1.73 7.11 1 10c.73 2.89 4 6 9 6s8.27-3.11 9-6c-.73-2.89-4-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Salem Heritage Manor</h3>
+                        <p class="hotel-location">📍 Fort Main Road, Salem</p>
+                        <p class="hotel-description">Colonial-era boutique hotel blending traditional charm with modern
+                            comfort.</p>
+                        <div class="hotel-amenities">
+                            <span class="amenity">🌳 Garden</span>
+                            <span class="amenity">🍽️ Restaurant</span>
+                            <span class="amenity">☕ Cafe</span>
+                            <span class="amenity">📶 WiFi</span>
+                        </div>
+                        <div class="hotel-footer">
+                            <div class="hotel-price">
+                                <span class="price-label">Starting from</span>
+                                <span class="price">₹3,499<span class="price-unit">/night</span></span>
+                            </div>
+                            <button class="book-btn" onclick="openBookingModal(2)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel 3: Salem Business Hub -->
+                <div class="hotel-card" data-category="business" data-hotel-id="3">
+                    <div class="hotel-image-container">
+                        <div class="swiper hotel-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80"
+                                        alt="Business Hotel" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+                                        alt="Conference Room" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1517840901100-8179e982acb7?w=800&q=80"
+                                        alt="Business Lounge" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                        <div class="hotel-badge business-badge">Business</div>
+                        <div class="hotel-rating">
+                            <span>⭐ 4.7</span>
+                        </div>
+                        <button class="quick-view-btn" onclick="openQuickView(3)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M10 4C5 4 1.73 7.11 1 10c.73 2.89 4 6 9 6s8.27-3.11 9-6c-.73-2.89-4-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Salem Business Hub</h3>
+                        <p class="hotel-location">📍 Omalur Main Road, Salem</p>
+                        <p class="hotel-description">Modern business hotel with conference facilities and executive
+                            lounges.</p>
+                        <div class="hotel-amenities">
+                            <span class="amenity">💼 Business Center</span>
+                            <span class="amenity">🍽️ Restaurant</span>
+                            <span class="amenity">🏋️ Gym</span>
+                            <span class="amenity">🚗 Parking</span>
+                        </div>
+                        <div class="hotel-footer">
+                            <div class="hotel-price">
+                                <span class="price-label">Starting from</span>
+                                <span class="price">₹2,999<span class="price-unit">/night</span></span>
+                            </div>
+                            <button class="book-btn" onclick="openBookingModal(3)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel 4: Royal Residency Salem -->
+                <div class="hotel-card" data-category="luxury" data-hotel-id="4">
+                    <div class="hotel-image-container">
+                        <div class="swiper hotel-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1549294413-26f195200c16?w=800&q=80"
+                                        alt="Royal Residency" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80"
+                                        alt="Infinity Pool" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80"
+                                        alt="Rooftop Dining" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                        <div class="hotel-badge">Premium</div>
+                        <div class="hotel-rating">
+                            <span>⭐ 4.9</span>
+                        </div>
+                        <button class="quick-view-btn" onclick="openQuickView(4)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M10 4C5 4 1.73 7.11 1 10c.73 2.89 4 6 9 6s8.27-3.11 9-6c-.73-2.89-4-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Royal Residency Salem</h3>
+                        <p class="hotel-location">📍 Saradha College Road, Salem</p>
+                        <p class="hotel-description">Opulent luxury resort with premium suites, infinity pool, and
+                            rooftop dining.</p>
+                        <div class="hotel-amenities">
+                            <span class="amenity">🏊 Infinity Pool</span>
+                            <span class="amenity">🍽️ Multi-cuisine</span>
+                            <span class="amenity">💆 Spa & Wellness</span>
+                            <span class="amenity">🎯 Activities</span>
+                        </div>
+                        <div class="hotel-footer">
+                            <div class="hotel-price">
+                                <span class="price-label">Starting from</span>
+                                <span class="price">₹5,999<span class="price-unit">/night</span></span>
+                            </div>
+                            <button class="book-btn" onclick="openBookingModal(4)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel 5: Metro Inn Salem -->
+                <div class="hotel-card" data-category="business" data-hotel-id="5">
+                    <div class="hotel-image-container">
+                        <div class="swiper hotel-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=800&q=80"
+                                        alt="Metro Inn" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80"
+                                        alt="Modern Room" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1566195992011-5f6b21e539aa?w=800&q=80"
+                                        alt="Cafe" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                        <div class="hotel-badge business-badge">Business</div>
+                        <div class="hotel-rating">
+                            <span>⭐ 4.5</span>
+                        </div>
+                        <button class="quick-view-btn" onclick="openQuickView(5)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M10 4C5 4 1.73 7.11 1 10c.73 2.89 4 6 9 6s8.27-3.11 9-6c-.73-2.89-4-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Metro Inn Salem</h3>
+                        <p class="hotel-location">📍 Junction Main Road, Salem</p>
+                        <p class="hotel-description">Contemporary hotel perfect for business travelers with modern
+                            amenities.</p>
+                        <div class="hotel-amenities">
+                            <span class="amenity">💼 Meeting Rooms</span>
+                            <span class="amenity">🍽️ Restaurant</span>
+                            <span class="amenity">📶 High-speed WiFi</span>
+                            <span class="amenity">☕ 24/7 Cafe</span>
+                        </div>
+                        <div class="hotel-footer">
+                            <div class="hotel-price">
+                                <span class="price-label">Starting from</span>
+                                <span class="price">₹2,499<span class="price-unit">/night</span></span>
+                            </div>
+                            <button class="book-btn" onclick="openBookingModal(5)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel 6: Yercaud Hills Resort -->
+                <div class="hotel-card" data-category="heritage" data-hotel-id="6">
+                    <div class="hotel-image-container">
+                        <div class="swiper hotel-swiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80"
+                                        alt="Hills Resort" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
+                                        alt="Mountain View" loading="lazy">
+                                </div>
+                                <div class="swiper-slide">
+                                    <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800&q=80"
+                                        alt="Nature Trails" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                        <div class="hotel-badge heritage-badge">Heritage</div>
+                        <div class="hotel-rating">
+                            <span>⭐ 4.7</span>
+                        </div>
+                        <button class="quick-view-btn" onclick="openQuickView(6)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M10 4C5 4 1.73 7.11 1 10c.73 2.89 4 6 9 6s8.27-3.11 9-6c-.73-2.89-4-6-9-6zm0 10a4 4 0 110-8 4 4 0 010 8zm0-6a2 2 0 100 4 2 2 0 000-4z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">Yercaud Hills Resort</h3>
+                        <p class="hotel-location">📍 Yercaud Hills, Salem District</p>
+                        <p class="hotel-description">Scenic hillside resort with breathtaking views and traditional
+                            hospitality.</p>
+                        <div class="hotel-amenities">
+                            <span class="amenity">🏔️ Hill View</span>
+                            <span class="amenity">🍽️ Restaurant</span>
+                            <span class="amenity">🌳 Nature Trails</span>
+                            <span class="amenity">🔥 Bonfire</span>
+                        </div>
+                        <div class="hotel-footer">
+                            <div class="hotel-price">
+                                <span class="price-label">Starting from</span>
+                                <span class="price">₹3,999<span class="price-unit">/night</span></span>
+                            </div>
+                            <button class="book-btn" onclick="openBookingModal(6)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Gallery</h2>
+                <p class="section-subtitle">Explore our stunning properties</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item tall">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80"
+                        alt="Luxury Suite" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Luxury Suites</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=600&q=80" alt="Dining"
+                        loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Fine Dining</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80" alt="Pool"
+                        loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Swimming Pool</h3>
+                    </div>
+                </div>
+                <div class="gallery-item wide">
+                    <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80" alt="Spa"
+                        loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Spa & Wellness</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=600&q=80" alt="Conference"
+                        loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Conference Halls</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80" alt="Lobby"
+                        loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Grand Lobby</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Premium Services</h2>
+                <p class="section-subtitle">Enhance your stay with our exclusive offerings</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&q=80"
+                            alt="Airport Transfer" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">🚗</div>
+                        <h3 class="service-title">Airport Transfer</h3>
+                        <p class="service-description">Complimentary pickup and drop service from Salem Airport</p>
+                        <span class="service-price">₹500 - ₹1,500</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80"
+                            alt="Fine Dining" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">🍽️</div>
+                        <h3 class="service-title">Fine Dining</h3>
+                        <p class="service-description">Multi-cuisine restaurants with authentic Tamil and international
+                            flavors</p>
+                        <span class="service-price">Included</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&q=80" alt="Spa"
+                            loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">💆</div>
+                        <h3 class="service-title">Spa & Wellness</h3>
+                        <p class="service-description">Rejuvenating spa treatments and traditional Ayurvedic massages
+                        </p>
+                        <span class="service-price">₹1,000 - ₹5,000</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f29da8c2b0?w=400&q=80" alt="Events"
+                            loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">🎯</div>
+                        <h3 class="service-title">Event Planning</h3>
+                        <p class="service-description">Professional event management for weddings and conferences</p>
+                        <span class="service-price">Custom Quote</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=400&q=80"
+                            alt="Recreation" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">🏊</div>
+                        <h3 class="service-title">Recreation</h3>
+                        <p class="service-description">Swimming pools, fitness centers, and indoor games</p>
+                        <span class="service-price">Included</span>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt="Tours"
+                            loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">🗺️</div>
+                        <h3 class="service-title">Tour Packages</h3>
+                        <p class="service-description">Guided tours to Yercaud, Mettur Dam, and local attractions</p>
+                        <span class="service-price">₹2,000 - ₹8,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Guest Reviews</h2>
+                <p class="section-subtitle">What our guests say about us</p>
+            </div>
+
+            <div class="swiper testimonials-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                            <p class="testimonial-text">"Absolutely stunning hotel! The service was impeccable and the
+                                rooms were luxurious. The rooftop restaurant has amazing views of Salem. Highly
+                                recommended!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+                                    alt="Reviewer">
+                                <div>
+                                    <h4>Rajesh Kumar</h4>
+                                    <p>Business Traveler</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                            <p class="testimonial-text">"Perfect for our family vacation! The kids loved the pool and
+                                the staff was incredibly friendly. The heritage property had such beautiful
+                                architecture."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+                                    alt="Reviewer">
+                                <div>
+                                    <h4>Priya Sharma</h4>
+                                    <p>Family Vacation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                            <p class="testimonial-text">"Great location and excellent amenities. The conference
+                                facilities were top-notch for our corporate event. Will definitely book again!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80"
+                                    alt="Reviewer">
+                                <div>
+                                    <h4>Arun Patel</h4>
+                                    <p>Corporate Event</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                            <p class="testimonial-text">"The Yercaud Hills Resort was a dream! Waking up to mountain
+                                views and fresh air was incredible. The spa treatments were heavenly."</p>
+                            <div class="testimonial-author">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
+                                    alt="Reviewer">
+                                <div>
+                                    <h4>Meera Iyer</h4>
+                                    <p>Weekend Getaway</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+            <h2 class="modal-title">Complete Your Booking</h2>
+
+            <form class="booking-form" id="bookingForm">
+                <div class="form-section">
+                    <h3>Hotel Details</h3>
+                    <div class="selected-hotel-info" id="selectedHotelInfo"></div>
+                    <div class="selected-hotel-image" id="selectedHotelImage"></div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Booking Period</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Check-in Date</label>
+                            <input type="date" id="modalCheckin" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out Date</label>
+                            <input type="date" id="modalCheckout" required>
+                        </div>
+                    </div>
+                    <div class="nights-display" id="nightsDisplay"></div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Room Selection</h3>
+                    <div class="room-types">
+                        <label class="room-option">
+                            <input type="radio" name="roomType" value="standard" checked>
+                            <div class="room-option-content">
+                                <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=200&q=80"
+                                    alt="Standard Room" class="room-image">
+                                <div class="room-details">
+                                    <span class="room-name">Standard Room</span>
+                                    <span class="room-features">Queen Bed • 25 sqm • WiFi</span>
+                                </div>
+                                <span class="room-price">₹2,000<span>/night</span></span>
+                            </div>
+                        </label>
+                        <label class="room-option">
+                            <input type="radio" name="roomType" value="deluxe">
+                            <div class="room-option-content">
+                                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=200&q=80"
+                                    alt="Deluxe Room" class="room-image">
+                                <div class="room-details">
+                                    <span class="room-name">Deluxe Room</span>
+                                    <span class="room-features">King Bed • 35 sqm • City View</span>
+                                </div>
+                                <span class="room-price">₹3,500<span>/night</span></span>
+                            </div>
+                        </label>
+                        <label class="room-option">
+                            <input type="radio" name="roomType" value="suite">
+                            <div class="room-option-content">
+                                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=200&q=80"
+                                    alt="Suite" class="room-image">
+                                <div class="room-details">
+                                    <span class="room-name">Executive Suite</span>
+                                    <span class="room-features">King Bed • Living Area • 50 sqm</span>
+                                </div>
+                                <span class="room-price">₹6,000<span>/night</span></span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Guest Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="guestName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="guestEmail" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="guestPhone" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Guests</label>
+                            <select id="guestCount" required>
+                                <option>1 Guest</option>
+                                <option>2 Guests</option>
+                                <option>3 Guests</option>
+                                <option>4+ Guests</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Additional Services</h3>
+                    <div class="services-checkboxes">
+                        <label class="service-checkbox">
+                            <input type="checkbox" value="airport">
+                            <span>🚗 Airport Transfer (₹1,000)</span>
+                        </label>
+                        <label class="service-checkbox">
+                            <input type="checkbox" value="breakfast">
+                            <span>🍽️ Breakfast Package (₹500/day)</span>
+                        </label>
+                        <label class="service-checkbox">
+                            <input type="checkbox" value="spa">
+                            <span>💆 Spa Treatment (₹2,500)</span>
+                        </label>
+                        <label class="service-checkbox">
+                            <input type="checkbox" value="tour">
+                            <span>🗺️ City Tour Package (₹3,000)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Special Requests</h3>
+                    <textarea placeholder="Any special requirements or preferences..." rows="3"></textarea>
+                </div>
+
+                <div class="booking-summary">
+                    <div class="summary-row">
+                        <span>Room Charges:</span>
+                        <span id="roomCharges">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Additional Services:</span>
+                        <span id="serviceCharges">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes (12%):</span>
+                        <span id="taxes">₹0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount">₹0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span>Confirm Booking</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 10h10M10 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quickViewModal">
+        <div class="modal-content quick-view-content">
+            <button class="modal-close" onclick="closeQuickView()">&times;</button>
+            <div class="quick-view-gallery" id="quickViewGallery"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Salem Hotels</h3>
+                    <p>Your gateway to premium hospitality in Tamil Nadu</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"> 📘</a>
+                        <a href="#" class="social-link"> 📷</a>
+                        <a href="#" class="social-link"> 🐦</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#hotels">Browse Hotels</a>
+                    <a href="#services">Services</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#testimonials">Reviews</a>
+                </div>
+                <section class="container-section" id="contact">
+                    <div class="footer-section">
+                        <h4>Contact Info</h4>
+                        <p>📍 Salem, Tamil Nadu, India</p>
+                        <p>📞 +91 427 XXX XXXX</p>
+                        <p>✉️ info@salemhotels.com</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Newsletter</h4>
+                        <p>Subscribe for exclusive deals</p>
+                        <div class="newsletter">
+                            <input type="email" placeholder="Your email">
+                            <button>Subscribe</button>
+                        </div>
+                    </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Salem Hotels. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    </section>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="document.getElementById('hotels').scrollIntoView({behavior: 'smooth'})">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" />
+            <path d="M9 22V12h6v10" stroke="currentColor" stroke-width="2" />
+        </svg>
+    </button>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="payment-integration.js?v=3"></script>
+    <script src="script.js?v=3"></script>
+</body>
+
+</html>

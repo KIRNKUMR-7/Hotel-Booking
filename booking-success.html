@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Successful - Salem Hotels</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-container {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .booking-details {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .detail-value {
+            color: #666;
+            font-family: monospace;
+        }
+
+        .info-text {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-home {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Success Popup Modal */
+        .success-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .popup-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup-icon {
+            font-size: 100px;
+            animation: celebrate 0.8s ease;
+        }
+
+        @keyframes celebrate {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform: rotate(-10deg) scale(1.1);
+            }
+
+            75% {
+                transform: rotate(10deg) scale(1.1);
+            }
+        }
+
+        .btn-refund {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-refund:hover {
+            background: #e64a19;
+            transform: translateY(-2px);
+        }
+
+        .btn-refund:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .refund-status {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #856404;
+        }
+
+        .refund-success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="success-container" id="content">
+        <div class="loading">
+            <div class="spinner"></div>
+            <p>Verifying your payment...</p>
+        </div>
+    </div>
+
+    <script src="payment-integration.js?v=2"></script>
+    <script>
+        // Verify payment and display results
+        async function displayBookingSuccess() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookingId = urlParams.get('booking_id');
+
+            if (!bookingId) {
+                document.getElementById('content').innerHTML = `
+                    <div class="success-icon">❌</div>
+                    <h1 style="color: #f44336;">Error</h1>
+                    <p class="subtitle">No booking information found.</p>
+                    <a href="/" class="btn-home">Back to Home</a>
+                `;
+                return;
+            }
+
+            // Verify payment status
+            const result = await verifyPaymentStatus();
+
+            if (result && result.success) {
+                const booking = result.booking;
+                const paymentStatus = booking.paymentStatus;
+
+                if (paymentStatus === 'completed') {
+                    // Show success popup first
+                    showSuccessPopup();
+
+                    document.getElementById('content').innerHTML = `
+                        <div class="success-icon">✅</div>
+                        <h1>Payment Successful!</h1>
+                        <p class="subtitle">Your booking has been confirmed</p>
+                        
+                        <div class="booking-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Booking ID:</span>
+                                <span class="detail-value">${booking.bookingId}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Hotel:</span>
+                                <span class="detail-value">${booking.hotelName}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Check-in:</span>
+                                <span class="detail-value">${new Date(booking.bookingDetails.checkin).toLocaleDateString()}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Check-out:</span>
+                                <span class="detail-value">${new Date(booking.bookingDetails.checkout).toLocaleDateString()}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Total Amount:</span>
+                                <span class="detail-value">₹${booking.charges.total.toLocaleString('en-IN')}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Payment ID:</span>
+                                <span class="detail-value">${booking.paymentId || 'N/A'}</span>
+                            </div>
+                        </div>
+                        
+                        <p class="info-text">
+                            📧 A confirmation email with your invoice has been sent to <strong>${booking.userDetails.email}</strong>
+                        </p>
+                        
+                        <div id="refundSection"></div>
+                        
+                        <div>
+                            <a href="/" class="btn-home">Back to Home</a>
+                            <button class="btn-refund" onclick="requestRefund('${booking.bookingId}')">Request Refund</button>
+                        </div>
+                    `;
+                } else if (paymentStatus === 'refunded') {
+                    document.getElementById('content').innerHTML = `
+                        <div class="success-icon">💰</div>
+                        <h1 style="color: #ff9800;">Booking Refunded</h1>
+                        <p class="subtitle">Your payment has been refunded</p>
+                        
+                        <div class="booking-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Booking ID:</span>
+                                <span class="detail-value">${booking.bookingId}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Refund ID:</span>
+                                <span class="detail-value">${booking.refundId || 'N/A'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Refund Amount:</span>
+                                <span class="detail-value">₹${booking.charges.total.toLocaleString('en-IN')}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Reason:</span>
+                                <span class="detail-value">${booking.refundReason || 'N/A'}</span>
+                            </div>
+                        </div>
+                        
+                        <p class="info-text">
+                            Your refund will be processed within 5-7 business days.
+                        </p>
+                        
+                        <a href="/" class="btn-home">Back to Home</a>
+                    `;
+                } else {
+                    // Payment still pending
+                    document.getElementById('content').innerHTML = `
+                        <div class="success-icon">⏳</div>
+                        <h1 style="color: #ff9800;">Payment Pending</h1>
+                        <p class="subtitle">Your payment is being processed</p>
+                        <p class="info-text">
+                            Booking ID: <strong>${bookingId}</strong><br>
+                            Please wait while we confirm your payment. You will receive an email once confirmed.
+                        </p>
+                        <a href="/" class="btn-home">Back to Home</a>
+                    `;
+                }
+            } else {
+                document.getElementById('content').innerHTML = `
+                    <div class="success-icon">❌</div>
+                    <h1 style="color: #f44336;">Verification Failed</h1>
+                    <p class="subtitle">Unable to verify payment status</p>
+                    <p class="info-text">
+                        Booking ID: <strong>${bookingId}</strong><br>
+                        Please contact support for assistance.
+                    </p>
+                    <a href="/" class="btn-home">Back to Home</a>
+                `;
+            }
+        }
+
+        // Show success popup
+        function showSuccessPopup() {
+            const popup = document.createElement('div');
+            popup.className = 'success-popup';
+            popup.innerHTML = `
+                <div class="popup-content">
+                    <div class="popup-icon">🎉</div>
+                    <h2 style="color: #4CAF50; margin: 20px 0 10px;">Payment Successful!</h2>
+                    <p style="color: #666;">Your booking has been confirmed</p>
+                </div>
+            `;
+            document.body.appendChild(popup);
+
+            // Remove popup after 3 seconds
+            setTimeout(() => {
+                popup.style.opacity = '0';
+                setTimeout(() => popup.remove(), 300);
+            }, 3000);
+        }
+
+        // Request refund
+        async function requestRefund(bookingId) {
+            const reason = prompt('Please provide a reason for refund (optional):');
+
+            if (reason === null) return; // User cancelled
+
+            // Get the refund button and show processing state
+            const refundBtn = document.querySelector('.btn-refund');
+            const originalText = refundBtn.textContent;
+            refundBtn.disabled = true;
+            refundBtn.textContent = 'Request processing...';
+
+            try {
+                const response = await fetch('http://localhost:5000/api/payments/refund', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        bookingId: bookingId,
+                        reason: reason || 'Customer requested refund'
+                    })
+                });
+
+                const data = await response.json();
+
+                const refundSection = document.getElementById('refundSection');
+                if (data.success) {
+                    refundSection.innerHTML = `
+                        <div class="refund-status refund-success">
+                            ✅ Refund processed successfully!<br>
+                            Refund ID: <strong>${data.refundId}</strong><br>
+                            Amount: <strong>₹${data.refundAmount.toLocaleString('en-IN')}</strong>
+                        </div>
+                    `;
+                    // Update button to show refunded
+                    refundBtn.textContent = 'Refunded';
+                } else {
+                    refundSection.innerHTML = `
+                        <div class="refund-status">
+                            ❌ ${data.message}
+                        </div>
+                    `;
+                    // Re-enable button on failure
+                    refundBtn.disabled = false;
+                    refundBtn.textContent = originalText;
+                }
+            } catch (error) {
+                console.error('Refund error:', error);
+                alert('Failed to process refund. Please try again.');
+                // Re-enable button on error
+                refundBtn.disabled = false;
+                refundBtn.textContent = originalText;
+            }
+        }
+
+        // Run on page load
+        displayBookingSuccess();
+    </script>
+</body>
+
+</html>
